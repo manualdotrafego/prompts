@@ -1,0 +1,65 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompts do Nano Banana 3 para anúncio de clínica | Luis Parrela</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--l:#D4FF3A;--a:#D4FF3A;--c:#EDEDED;--p:#0E0E0E}*{box-sizing:border-box}
+body{margin:0;background:var(--p);color:var(--c);font:16px/1.55 Inter,system-ui,sans-serif}
+header,main,#gate{max-width:760px;margin:auto;padding-left:20px;padding-right:20px}
+header{padding-top:36px;padding-bottom:16px}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:22px}.who img{width:44px;height:44px;border-radius:50%;border:2px solid var(--l);object-fit:cover}.who b{font:700 15px Archivo;display:block}.who span{font-size:13px;color:#9a9a9a}
+.tag{display:inline-block;background:var(--l);color:var(--p);font:700 12px Archivo;letter-spacing:.08em;padding:6px 10px;border-radius:4px}
+h1{font:900 clamp(30px,7vw,48px)/1.05 Archivo;margin:16px 0 12px}h1 em{font-style:normal;color:var(--l)}
+.blocos{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.blocos li{background:#171717;border:1px solid #262626;border-radius:8px;padding:10px 12px;font:600 14px Inter}.blocos li span{color:var(--l);font:900 13px Archivo;margin-right:6px}
+form{background:#171717;border:1px solid #262626;border-radius:12px;padding:20px;display:grid;gap:12px;margin-bottom:48px}
+label{font:600 14px Inter;display:grid;gap:6px}input{background:#0b0b0b;border:1px solid #333;border-radius:8px;padding:14px;color:#fff;font:16px Inter}input:focus{outline:2px solid var(--a);border-color:transparent}
+button{width:100%;background:var(--a);color:#0E0E0E;border:0;border-radius:8px;padding:15px;font:700 16px Archivo;cursor:pointer}button:disabled{opacity:.6}button.ok{background:#fff;color:var(--p)}
+.erro{color:#ff8a8a;font-size:14px;min-height:1em;margin:0}.priv{font-size:12.5px;color:#8d8d8d;margin:0}
+.dica{background:#1a1a1a;border-left:4px solid var(--l);padding:14px 16px;border-radius:6px;font-size:15px;margin:0}.dica b{color:#fff}
+main{padding-bottom:40px;display:grid;gap:18px}main[hidden]{display:none}
+h2.bloco{font:900 24px/1.1 Archivo;margin:26px 0 4px;color:#fff}h2.bloco span{color:var(--a)}
+.card{background:#171717;border:1px solid #262626;border-radius:12px;padding:18px}
+.num{font:900 14px Archivo;color:var(--l)}h3{font:700 20px Archivo;margin:2px 0 6px}.quando{font-size:14px;color:#a8a8a8;margin:0 0 12px}.quando b{color:var(--c)}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#0b0b0b;border:1px solid #2a2a2a;border-radius:8px;padding:14px;font:14px/1.55 ui-monospace,Menlo,monospace;color:#e2e2e2;margin:0 0 12px}
+footer{text-align:center;padding:24px 20px 48px;color:#9a9a9a;font-size:14px}footer a{color:var(--l)}
+@media(max-width:420px){.blocos{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<div class="who"><img src="img/perfil.jpg" alt="Foto do Luis"><div><b>Luis Parrela | Tráfego pago</b><span>@luisgparrela</span></div></div>
+<span class="tag">PROMPTS PRONTOS</span><h1>18 prompts do <em>Nano Banana 3</em> para anúncio de clínica</h1>
+<p>O guia do carrossel: camadas, cor e fonte da marca, fundo transparente, SVG e estilo salvo, já dentro das regras do CFO. Coloque seu nome e e-mail para liberar.</p></header>
+<div id="gate">
+<ul class="blocos"><li><span>01</span>Antes de criar</li><li><span>02</span>Edição em camadas</li><li><span>03</span>Cor e fonte da marca</li><li><span>04</span>Fundo transparente</li><li><span>05</span>Texto editável e SVG</li><li><span>06</span>Estilo salvo e acabamento</li></ul>
+<form id="f" novalidate>
+<label>Seu nome<input name="nome" autocomplete="name" required minlength="2"></label>
+<label>Seu melhor e-mail<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+<p class="erro" id="erro"></p>
+<button id="b">Liberar os 18 prompts</button>
+<p class="priv">Usamos seu e-mail só para enviar conteúdos do Luis Parrela sobre marketing para clínicas. Você pode sair quando quiser.</p>
+</form></div>
+<main id="lista" hidden></main>
+<footer>Feito por <a href="https://www.instagram.com/luisgparrela/">@luisgparrela</a></footer>
+<script>
+const API='https://srv1809067.hstgr.cloud/prompts-lead',CAMP='nano-banana-3',K='prompts_'+CAMP,TXT='Liberar os 18 prompts';
+const ref=new URLSearchParams(location.search).get('r')||'';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mostra(d){const m=document.getElementById('lista');let n=0;
+ const av=document.createElement('p');av.className='dica';av.innerHTML='<b>Antes de começar:</b> '+esc(d.antes);m.appendChild(av);
+ d.blocos.forEach((bl,bi)=>{const h=document.createElement('h2');h.className='bloco';h.innerHTML=`<span>${String(bi+1).padStart(2,'0')}</span> ${esc(bl.nome)}`;m.appendChild(h);
+  bl.prompts.forEach(p=>{n++;const a=document.createElement('article');a.className='card';
+   a.innerHTML=`<span class="num">PROMPT ${String(n).padStart(2,'0')}</span><h3>${esc(p.titulo)}</h3><p class="quando"><b>Quando usar:</b> ${esc(p.quando)}</p><pre>${esc(p.prompt)}</pre><button>Copiar prompt</button>`;
+   const b=a.querySelector('button'),pre=a.querySelector('pre');
+   b.onclick=async()=>{try{await navigator.clipboard.writeText(p.prompt)}catch(e){const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+    b.textContent='Copiado ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar prompt';b.classList.remove('ok')},1800)};
+   m.appendChild(a)})});
+ document.getElementById('gate').remove();m.hidden=false;document.querySelector('header p').textContent='Copie, cole no Gemini (ou no Google Flow) e troque o que está entre colchetes pelos dados da sua clínica.'}
+async function envia(nome,email){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,email,campanha:CAMP,ref})});
+ const d=await r.json();if(!d.ok)throw new Error(d.erro||'Erro');return d}
+const f=document.getElementById('f'),b=document.getElementById('b'),er=document.getElementById('erro');
+f.onsubmit=async e=>{e.preventDefault();er.textContent='';const nome=f.nome.value.trim(),email=f.email.value.trim();
+ if(nome.length<2){er.textContent='Coloque seu nome.';return}if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)){er.textContent='Confira seu e-mail.';return}
+ b.disabled=true;b.textContent='Liberando...';
+ try{const d=await envia(nome,email);localStorage.setItem(K,JSON.stringify({nome,email}));mostra(d)}
+ catch(x){er.textContent=x.message==='Failed to fetch'?'Falha de conexão, tente de novo.':x.message;b.disabled=false;b.textContent=TXT}};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s)envia(s.nome,s.email).then(mostra).catch(()=>{})}catch(e){}
+</script>
+</body></html>
